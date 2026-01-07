@@ -1,0 +1,13 @@
+from transformers import pipeline
+
+# text generator pipeline
+generator = pipeline("text-generation", model="distilgpt2")
+
+res = generator(
+    "In this course, we will teach you how to",
+    max_length=30,
+    num_return_sequences=2,
+)
+
+# 
+print(res)
